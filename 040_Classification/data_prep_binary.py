@@ -4,6 +4,7 @@ import os
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -61,6 +62,11 @@ print(f"X shape: {X.shape}, y shape: {y.shape}")
 #%% split data into training and testing sets
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, stratify=y, random_state=42)
 print(f"X_train shape: {X_train.shape}, X_test shape: {X_test.shape}")
+
+#%% scale features (fit on training set only, to avoid data leakage)
+scaler = StandardScaler()
+X_train = pd.DataFrame(scaler.fit_transform(X_train), columns=X_train.columns, index=X_train.index)
+X_test = pd.DataFrame(scaler.transform(X_test), columns=X_test.columns, index=X_test.index)
 
 
 
